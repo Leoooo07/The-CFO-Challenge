@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The CFO Challenge · Payroll Friday</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#162f31;font:15px/1.5 system-ui,sans-serif}main,header{width:min(1120px,94%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:17px 0}header b{font-size:18px;letter-spacing:-.6px}strong,button,b{font-weight:650}small,.tag{font: bold 11px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}small{color:#536b69}h1,h2,p{margin:0 0 10px}h1{font:normal clamp(36px,5vw,58px)/1.1 Georgia;letter-spacing:-1.8px}h2{font-size:21px;letter-spacing:-.7px}section,aside,article{border:1px solid #d7e0da;border-radius:18px;padding:22px;background:white}section{background:#10393b;color:#fff;padding:26px 30px;position:relative;overflow:hidden}section small,.lime{color:#c0f896}section p{max-width:640px;color:#daebe8}section svg{position:absolute;right:0;top:0;width:34%;height:65%}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid #416261;padding-top:15px;margin-top:20px}.metrics b{display:block;font-size:clamp(19px,2.6vw,30px);font-variant-numeric:tabular-nums;letter-spacing:-.8px}.metrics small{color:#bbd0ce}.grid{display:grid;grid-template-columns:4fr 5fr;gap:16px;margin:16px 0;align-items:start}button,select{font:inherit;color:inherit;border:1px solid #cfdad4;background:white;padding:10px 14px;border-radius:10px;cursor:pointer}button{font-weight:600}button:hover,button.on{background:#e6f7ec;border-color:#167456}button:focus-visible,select:focus-visible{outline:3px solid #d58917}button:disabled{opacity:.45;cursor:default}.pay{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:7px;padding:10px;font-size:14px}.pay span:nth-child(2){flex:1}.pay small{display:block;font-size:10px}.num{background:#ebefea;padding:7px;border-radius:7px;font:13px monospace}.on .num,.primary,.primary:hover{background:#125a4e;color:white}.primary:hover{background:#10393b}.sheet{background:#f6f7f2;padding:15px;border-radius:12px;margin:14px 0}.sheet p{margin:4px 0 10px}.sheet p:last-child{margin-bottom:0}select{width:100%;margin:7px 0 14px}summary{cursor:pointer;font-weight:bold}details{margin-top:16px;font-size:14px}footer{padding:24px 0;color:#536b69;font-size:13px}a{color:#105c51}label{font-weight:600}.warn{color:#ffc49d}.bad{color:#a24419}.good{color:#126550}.line{border-top:1px solid #d7e0da;padding:15px 0}article{margin-top:16px}progress{accent-color:#167456;width:85px}button,select{max-width:100%}
+@media(max-width:970px){section svg{display:none}}@media(max-width:760px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}section,aside,article{padding:16px}header b{font-size:16px}header button{font-size:13px}.pay{gap:7px}select{font-size:14px}aside{scroll-margin:8px}}
+@media print{header,footer,button,svg{display:none}section,section p,section small,.metrics small,.lime,.warn{color:black}.line{break-inside:avoid}article,section{padding:8px}}
+</style>
+<header><b>◩ &nbsp; The CFO Challenge</b><button onclick="if(confirm('Discard this round and start again?')) location.reload()">Restart case</button></header>
+<main id="app"></main>
+<footer style="text-align:center">Fictional training case · No transactions are sent · <a href="https://github.com/Leoooo07/The-CFO-Challenge">Source & scoring</a> · Hemant Raut</footer>
+<script>
+const cases=[
+['Orbit Freight','OF-214',120000,'Dispatch log','Delivery D42 received. Payment log shows OF-214 settled yesterday under bank reference 701. Opening cash already reflects it.','Today’s upload','The same invoice, delivery and amount appear again in batch B. No reversal recorded.',2,'Match the bank reference to the invoice and remove the repeat instruction.'],
+['Cedar Works','CW-108',320000,'Purchase order 42','Signed by the director. Goods received in full. No prior settlement.','Vendor register','Beneficiary ending 8241 matches the verified account. Invoice and order agree.',1,'Release this approved invoice. The amount alone does not justify a hold.'],
+['Pine Media','PM-611',96000,'Campaign order 88','First instalment for one campaign. PM-612 covers the balance.','Approval trail','Only a manager signed the order. The vendor account is verified.',4,'Group both instalments under order 88. Obtain director approval for ₹1,90,000.'],
+['Vale Systems','VS-305',145000,'Service acceptance','Approved by the director. Service received. No prior settlement.','Change request','An email this morning changed account 2840 to 9182. Independent callback is still pending.',3,'Call the vendor on the established number before updating the beneficiary.'],
+['Cedar Works','CW-109',180000,'Purchase order 47','A different delivery from CW-108. Director signed. Goods received.','Payment history','No payment recorded. Invoice matches order 47 and verified account 8241.',1,'A shared vendor does not make distinct deliveries duplicates.'],
+['Pine Media','PM-612',94000,'Campaign order 88','Final instalment for the same campaign as PM-611. No earlier settlement.','Approval trail','Manager only. The two invoices were submitted separately against one order.',4,'Keep both lines pending until the order has director approval.']]
+const choices=['Pending','Release · evidence complete','Hold · already paid','Hold · verify bank change','Hold · approval missing']
+const plans=[['Wait for normal collection',0,0],['Collect ₹2L early · ₹4,000 discount',200000,4000],['Borrow ₹3L · ₹9,000 fee',300000,9000]]
+const money=n=>(n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN')
+const app=document.getElementById('app'),answers=cases.map(()=>0)
+let active=0,plan=0,stage=0
+function calc(a,p){
+ const paid=cases.reduce((t,r,i)=>t+(a[i]===1?r[2]:0),0)
+ const cash=1400000-paid-800000+plans[p][1]-plans[p][2]
+ const hits=cases.filter((r,i)=>a[i]===r[7]).length
+ return {cash,paid,hits,score:hits*10+(cash>=0?10:0)+(cash>=200000?10:0)+(p===1&&cash>=200000&&hits===6?20:0)}
+}
+const opts=(arr,sel)=>arr.map((x,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+x+'</option>').join('')
+function draw(){
+ const {cash,paid,hits,score}=calc(answers,plan),done=answers.filter(Boolean).length,r=cases[active]
+ const box=(t,n,c='')=>'<div><small>'+t+'</small><b class="'+c+'">'+money(n)+'</b></div>'
+ app.innerHTML=`<section><small>CASE 01 &nbsp; / &nbsp; MARIGOLD INDUSTRIES &nbsp; / &nbsp; 5 MIN</small>
+ <h1>${stage===2?'Your board report': 'Payroll Friday'}</h1>
+ <p>${stage===2?'Decision score · '+score+'/100 &nbsp; / &nbsp; '+hits+' of 6 reviews correct':'Review six vendor payments, cover payroll and keep ₹2,00,000 in reserve. Release every valid invoice due today at the lowest funding cost.'}</p>
+ <svg viewBox="0 0 320 126" aria-hidden="true"><path stroke="#376062" d="M0 30H320M0 66H320M0 102H320" /><path fill="none" stroke="#b5ef8e" stroke-width="3" d="M0 95L60 64 104 80 156 31 219 99 292 22"/><circle cx="292" cy="22" r="6" fill="#b5ef8e"/></svg>
+ <div class="metrics">${box('Opening cash',1400000)+box('Releasing',paid)+box('Payroll due',800000)+box('Projected close',cash,cash<200000?'warn':'lime')}</div></section>`
+ const rules='Director sign-off is required when an order totals ₹1 lakh or more, including all instalments. Hold any repeat payment or unverified bank change. A hold is a request for review, not proof of fraud.'
+ const summary=cash<0?'Payroll shortfall of '+money(-cash):cash<200000?'Payroll covered. Reserve short by '+money(200000-cash):'Payroll covered. Reserve headroom of '+money(cash-200000)
+ if(stage===0)app.innerHTML+=`<div class="grid"><aside id="queue"><div class="row"><h2>01 / Payment queue</h2><span>${done}/6 <progress value="${done}" max="6"></progress></span></div>
+ ${cases.map((x,i)=>`<button class="pay ${active===i?'on':''}" aria-pressed="${active===i}" onclick="choose(${i})"><span class="num">0${i+1}</span><span>${x[0]}<small>${x[1]} · ${choices[answers[i]].split(' ·')[0]}</small></span>${money(x[2])}</button>`).join('')}
+ <p style="margin:12px 0 0">Only releases reduce the projected close.</p></aside>
+ <aside id="file"><small>FraudLens &nbsp; / &nbsp; Evidence file 0${active+1}</small><div class="row"><h2>${r[0]} · ${r[1]}</h2><b>${money(r[2])}</b></div>
+ <div class="sheet"><small>${r[3]}</small><p>${r[4]}</p><small>${r[5]}</small><p>${r[6]}</p></div>
+ <p style="font-size:14px"><b>Policy.</b> ${rules}</p>
+ <label for="choice">Your decision</label><select id="choice" onchange="answers[active]=+this.value;draw();document.getElementById('next').focus()">${opts(choices,answers[active])}</select>
+ <div class="row"><button onclick="document.getElementById('queue').scrollIntoView()">View queue</button><button id="next" class="primary" ${answers[active]?'':'disabled'} onclick="advance()">${done===6?'Plan funding':'Next pending'} →</button></div></aside></div>`
+ if(stage===1)app.innerHTML+=`<article><small>02 / Treasury</small><h2>How will you fund today’s payments?</h2>
+ <p>Funding arrives first. Vendor payments and payroll follow. Tomorrow’s ₹2 lakh customer receipt can arrive today for a 2% discount. A bridge loan costs 3% upfront and must be repaid next month. Choose one option.</p>
+ <label for="fund">Funding plan</label><select id="fund" onchange="plan=+this.value;draw();document.getElementById('fund').focus()">${opts(plans.map(x=>x[0]),plan)}</select>
+ <div class="sheet" aria-live="polite"><h2>${summary}</h2>Net funds today ${money(plans[plan][1]-plans[plan][2])} · Cost ${money(plans[plan][2])}</div>
+ <p>Scoring rewards correct reviews (60), payroll (10), reserve (10) and the lowest feasible funding cost with all reviews correct (20).</p>
+ <div class="row"><button onclick="go(0)">← Review payments</button><button class="primary" onclick="go(2)">Submit to board →</button></div></article>`
+ if(stage===2)app.innerHTML+=`<article><small>03 / Debrief</small><h2>${summary}</h2><p>${plans[plan][0]} · Closing cash ${money(cash)}</p>
+ <div class="sheet">Review ${hits*10}/60 · Payroll ${cash>=0?10:0}/10 · Reserve ${cash>=200000?10:0}/10 · Funding ${score===100?20:0}/20</div>
+ <h2>What the board expected</h2><p>Release both Cedar invoices (₹5 lakh). Hold ₹4.55 lakh for review. With payroll paid, ₹1 lakh remains. Early collection adds ₹1.96 lakh, leaving ₹2.96 lakh and saving ₹5,000 in fees versus borrowing. Tomorrow’s receipt has already been used.</p>
+ ${cases.map((x,i)=>`<div class="line"><b class="${answers[i]===x[7]?'good':'bad'}">${answers[i]===x[7]?'Correct':'Revisit'} · ${x[0]} / ${x[1]} · ${money(x[2])}</b><br>You chose ${choices[answers[i]]}. Expected ${choices[x[7]]}.<br>${x[8]}</div>`).join('')}
+ <div class="row"><button onclick="location.reload()">Play again</button><button class="primary" onclick="print()">Print / Save PDF</button></div></article>`
+}
+function choose(i){active=i;draw();document.getElementById('file').scrollIntoView({block:'nearest'});document.getElementById('choice').focus({preventScroll:true})}
+function go(s){stage=s;draw();window.scrollTo(0,0)}
+function advance(){const i=answers.indexOf(0);if(i<0)go(1);else choose(i)}
+draw()
+</script></html>
