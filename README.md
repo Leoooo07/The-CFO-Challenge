@@ -1,5 +1,23 @@
 # The CFO Challenge
 
+## 02 · The Missing ₹12 Lakh
+
+**[Investigate the June close](https://leoooo07.github.io/The-CFO-Challenge/investigation.html)** · 6 files · 12 documents · 3 difficulty levels
+
+Trace a gross discrepancy across bank payments, vendor onboarding, sales, expenses, gateway settlements and GST invoices. Select a bar to inspect the records. Read the desk messages, flag the disputed references and choose an action for each. Review the amounts by action before submitting a printable board report.
+
+| Mode | Evidence available |
+| --- | --- |
+| Analyst | Target amounts, calculation clues and inline messages |
+| Manager | Source records and inline messages |
+| CFO | Consult the inbox separately before filing each finding |
+
+Earn 5 points each for the reference, absolute difference and response in each file. A fully correct reconciliation adds 10 points. Matching the total alone cannot establish a loss.
+
+**Interview prompt** · Which amounts should the board treat as cash at risk, which affect future collections and which have yet to leave the bank?
+
+## 01 · Payroll Friday
+
 **[Play Payroll Friday](https://leoooo07.github.io/The-CFO-Challenge/)** · 5 minutes · Fictional INR ledger · No login
 
 You have ₹14 lakh, six payment instructions and an ₹8 lakh payroll. Can you pay valid invoices while protecting a ₹2 lakh reserve?
@@ -24,8 +42,8 @@ Which hold would you investigate first, what evidence would you request, and how
 
 ## Run locally
 
-Open `index.html` directly in a browser. Run `node --test test.cjs` with Node.js 22 or newer to verify balances, scores and all 12,288 completed decision combinations. No dependencies or server required.
+Keep both HTML files together. Open `investigation.html` or `index.html` directly in a browser. Run `node --test test.cjs` with Node.js 22 or newer to verify balances, scores and all 12,288 completed decision combinations. No dependencies or server required.
 
-This is a single practice case with a client-side answer key. It does not process real payments or establish fraud. Restarting clears the round. The simulation covers today's cash only.
+Both cases are fictional simulations with client-side answer keys. They do not process real payments or establish fraud. Restarting clears the round. The simulation covers today's cash only.
 
 Built by Hemant Raut with OpenAI Codex assistance. MIT license.

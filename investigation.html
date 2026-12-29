@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Missing ₹12 Lakh · The CFO Challenge</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f5f4;--paper:#fff;--line:#dce4e1;--ink:#142f32;--soft:#536b70;--green:#086852;--wash:#e2f4eb;--gold:#94521b;--cream:#fff2da;--accent:#b7efbd}
+body.night{color-scheme:dark;--bg:#0c191e;--paper:#15272d;--line:#31434a;--ink:#eff7f4;--soft:#aac1c4;--green:#81e2bc;--wash:#193f39;--gold:#ffcb85;--cream:#47351e}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a,select,input{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:10px 13px;text-decoration:none}
+button,a{font-weight:600}button:hover,a:hover,select:hover{border-color:var(--green);color:var(--green)}
+:focus-visible{outline:3px solid #df962b;outline-offset:2px}
+header{background:#102f34;color:white}header>div,main,footer{max-width:1240px;margin:auto;padding:18px 30px}
+.flex,nav,.title,.brand,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex,.title{justify-content:space-between}
+.brand{letter-spacing:-.6px;font-size:19px;font-weight:700}.brand svg{width:32px}
+header a,header button{background:transparent;color:#e3efed;border-color:#476165;font-size:13px}header button:hover,header a:hover{color:var(--accent);border-color:var(--accent)}
+nav{gap:18px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+nav button{padding:9px 1px 14px;border:0;background:none;border-radius:0;color:var(--soft);border-bottom:3px solid transparent;font-size:14px}
+nav .on{color:var(--green);border-color:var(--green)}
+small,.label{font:700 11px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.15px;color:var(--soft)}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(33px,4.5vw,55px)/1.15 Georgia,serif;letter-spacing:-1.6px;margin:5px 0 8px}
+h2{font-size:20px;letter-spacing:-.55px}h3{font-size:16px}p{color:var(--soft);margin:6px 0 12px}
+.title{margin-bottom:18px}.title p{max-width:690px;margin-bottom:0}
+.card,.hero{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.hero{background:#103c40;color:white;border:none}.hero small,.hero p{color:#bcd9d5}
+.overview{display:grid;grid-template-columns:1.05fr 1.55fr;gap:16px;margin-bottom:18px}
+.amount{display:block;font-size:clamp(27px,3vw,39px);font-weight:650;letter-spacing:-1.5px}
+.hero .amount{color:var(--accent)}.line{margin:16px 0;height:9px;background:#36595e;border-radius:8px;overflow:hidden}.line i{display:block;height:100%;background:var(--accent)}
+.primary{border:none;background:#086852;color:white}.primary:hover{color:white;background:#095342}
+.hero .primary{background:var(--accent);color:#103c40;width:100%;margin-top:14px}
+.chart{display:grid;gap:5px;margin-top:10px}.bar{padding:1px 0;display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:10px;border:none;font-size:13px;text-align:left}
+.bar b{text-align:right}.bar i{height:9px;border-radius:4px;background:var(--bg);overflow:hidden}.bar em{display:block;height:100%;background:#479b86}.bar:hover em{background:#db9439}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.case{text-align:left;padding:18px;border-radius:15px;font-weight:400}.case h2{margin:10px 0 4px}.case p{font-size:14px;min-height:42px}.case strong,.green{color:var(--green)}
+.tag{font:600 12px system-ui;display:inline-block;border-radius:6px;background:var(--wash);color:var(--green);padding:5px 9px}
+.warn{background:var(--cream);color:var(--gold)}.note{padding:15px;border-left:4px solid #c38734;background:var(--cream);color:var(--gold);margin:14px 0;border-radius:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:15px}td,th{text-align:left;border-top:1px solid var(--line);padding:12px 4px}td:last-child,th:last-child{text-align:right}th{font-size:12px;color:var(--soft)}
+form .grid{grid-template-columns:1fr 1fr 1.5fr}label{display:block;font-size:14px;font-weight:600;min-width:0}label input,label select{display:block;width:100%;margin-top:6px;font-weight:400}
+.entry{padding:17px 0;border-top:1px solid var(--line)}.entry:first-of-type{border:none}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600}.right{margin-left:auto}
+footer{font-size:13px;color:var(--soft)}footer a{border:0;padding:0;background:transparent;text-decoration:underline}
+@media(max-width:850px){.overview,.pair,form .grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.case p{min-height:0}}
+@media(max-width:570px){header>div,main,footer{padding:14px}.grid{grid-template-columns:1fr}nav{justify-content:space-between;gap:3px}nav button{font-size:12px}.card,.hero{padding:15px}.tools{gap:5px}header button,header a{padding:7px 9px}.bar{grid-template-columns:80px 1fr 78px;font-size:12px}td,th{font-size:12px}.brand{font-size:17px}.right{margin-left:0}.title{gap:14px}}
+@media print{header,nav,footer,button,.tools{display:none!important}body.night,body{--bg:white;--ink:black;--soft:#333;--paper:white;--green:#143b31;--gold:#532c09;color-scheme:light}.entry{break-inside:avoid}.card{padding:5px}h1{font-size:28px}}
+</style></head>
+<body>
+<header><div class="flex"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#b7efbd"/><path d="M8 26V16h5v10zm8 0V8h5v18zm8 0V12h5v14z" fill="#103c40"/></svg>The CFO Challenge</div>
+<div class="tools"><a href="./index.html">01 · Payroll Friday</a><button id="theme" onclick="theme()">Dark mode</button><button onclick="reset()">Restart</button></div></div></header>
+<main><nav id="nav"></nav><div id="view"></div></main>
+<footer class="flex">Marigold Industries · Fictional records · All amounts in INR · Progress lasts until reload
+<a href="https://github.com/Leoooo07/The-CFO-Challenge">Source & scoring ↗</a></footer>
+<script>
+const records=[
+{area:'Bank',title:'Bank reconciliation',ask:'Did every debit settle a distinct obligation?',docs:['Approved payment run','Bank statement'],rows:[['AP-38','Transit',82000,82000],['AP-41','Kite Logistics',300000,600000],['AP-44','Storage',46000,46000]],from:'Treasury',mail:'Both transfers for AP-41 cleared, with references U81 and U92. We have one approved invoice and no reversal. The bank can trace both transfers today.',action:3,why:'Two cleared transfers settled one invoice. Open a recovery request and add a duplicate check before release.',hint:'Compare outgoing bank amounts with the payment run by reference.'},
+{area:'Vendors',title:'Vendor verification',ask:'Which payee needs a callback before release?',docs:['Verified vendor limits','Queued invoices'],rows:[['V-17','Elm Supply',0,240000],['V-20','Lime Press',42000,42000],['V-26','Koi Design',51000,51000]],from:'Procurement',mail:'Elm Supply has no approved onboarding file. Its new bank details match a staff reimbursement account. The invoice is queued, and no money has left the bank.',action:5,why:'An unverified account creates exposure. Pause the payment and confirm ownership independently before drawing conclusions.',hint:'A zero verified limit means the supplier cannot yet be paid.'},
+{area:'Sales',title:'Revenue cutoff',ask:'Did all completed work reach the sales register?',docs:['Accepted deliveries','Sales register'],rows:[['D-12','June support',90000,90000],['D-15','Training',74000,74000],['D-19','Installation',180000,0]],from:'Sales operations',mail:'The customer signed D-19 before June close. The contract bills in full at acceptance. No invoice has been issued and no accrual is in the ledger.',action:1,why:'Accepted work is missing from the register. Verify the contract, raise the invoice and record it in the proper period.',hint:'Check accepted delivery amounts against posted sales.'},
+{area:'Expenses',title:'Expense review',ask:'Do the receipts support every pending claim?',docs:['Validated receipts','Claims awaiting approval'],rows:[['E-03','Local travel',5400,5400],['E-09','Hotel',8000,68000],['E-12','Meals',2100,2100]],from:'People operations',mail:'The hotel confirmed the final bill for E-09. No other nights or charges were booked. Nothing has been reimbursed yet.',action:6,why:'Only the excess is unsupported. Return the claim for correction and allow the documented portion after review.',hint:'Subtract the receipt from the submitted amount.'},
+{area:'Gateway',title:'Gateway settlement',ask:'Is a settlement gap permanent or temporary?',docs:['Net due after fees','Bank credits'],rows:[['S-30','Card batch',450000,300000],['S-31','UPI batch',216000,216000],['S-32','Card batch',72000,72000]],from:'Payments desk',mail:'The processor statement shows a temporary reserve on S-30, due for release on 7 July. Fees have already been deducted. No chargeback has been reported.',action:2,why:'The processor still owes the reserve. Track it as a receivable and check the July release before escalating.',hint:'The expected amount already excludes processing fees.'},
+{area:'GST',title:'GST invoice review',ask:'Was tax added twice to an inclusive amount?',docs:['Approved totals incl. GST','Supplier invoices'],rows:[['G-61','Devices',118000,118000],['G-64','Support',59000,59000],['G-68','Equipment',1770000,2040000]],from:'Tax desk',mail:'G-68 was agreed at ₹15,00,000 plus ₹2,70,000 GST. The supplier copied the tax-inclusive total into the subtotal field and added the same tax amount again. The bill remains unpaid.',action:4,why:'The agreed total already includes GST. Request a corrected invoice before posting or paying the excess.',hint:'Compare gross totals. Do not apply a new tax rate.'}]
+const actions=['Choose a response','Verify cutoff and bill accepted work','Track reserve until release date','Trace transfers and seek recovery','Request a corrected tax invoice','Freeze payee and verify ownership','Return claim for correction','Write off as a confirmed loss']
+const modes=['Analyst','Manager','CFO']
+const target=1200000
+const money=n=>(n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN')
+function expected(r){return r.rows.reduce((sum,x)=>sum+Math.abs(x[2]-x[3]),0)}
+function grade(a){
+ const total=a.reduce((s,x)=>s+(x?.amt||0),0)
+ const points=records.map((r,i)=>{const x=a[i];return !x?0:5*((r.rows.some(y=>y[0]===x.ref&&y[2]!==y[3])?1:0)+(x.amt===expected(r)?1:0)+(x.act===r.action?1:0))})
+ const sum=points.reduce((s,x)=>s+x,0)
+ return {total,points,score:sum+(sum===90&&total===target?10:0)}
+}
+let mode=0,answers=Array(6).fill(null),read=new Set(),page='Desk',idx=0,locked=false
+const $=id=>document.getElementById(id)
+function theme(){const dark=document.body.classList.toggle('night');$('theme').textContent=dark?'Light mode':'Dark mode'}
+function reset(){if(confirm('Clear all six findings and restart?')){answers.fill(null);read.clear();locked=false;go('Desk')}}
+function go(p,i=0){page=p;idx=i;render();window.scrollTo(0,0)}
+function status(i){return answers[i]?'<span class="tag">Filed</span>':'<span class="tag warn">Open</span>'}
+function btn(t,p,i=0,c=''){return `<button class="${c}" onclick="go('${p}',${i})">${t}</button>`}
+function exposure(){
+ const tracked=answers.reduce((s,x)=>s+(x&&[4,5,6].includes(x.act)?x.amt:0),0)
+ const cash=answers.reduce((s,x)=>s+(x&&[2,3].includes(x.act)?x.amt:0),0)
+ const bill=answers.reduce((s,x)=>s+(x?.act===1?x.amt:0),0)
+ const loss=answers.reduce((s,x)=>s+(x?.act===7?x.amt:0),0)
+ return '<div class="card" style="margin:14px 0"><small>Your proposed actions · amounts under review</small><div class="flex">'+[['Hold or correct',tracked],['Trace or collect',cash],['Bill',bill],['Write off',loss]].map(([k,v])=>'<div><p>'+k+'</p><h2>'+money(v)+'</h2></div>').join('')+'</div></div>'
+}
+function render(){
+ const n=answers.filter(Boolean).length,{total,points,score}=grade(answers),gap=target-total
+ $('nav').innerHTML=locked?'<button class="on">Board report</button>':['Desk','Inbox','Evidence'].map(p=>btn(p==='Desk'?'Case desk':p==='Inbox'?'Inbox ('+(6-read.size)+')':'Evidence '+n+'/6',p,0,page===p?'on':'')).join('')+(locked?'':btn('Review →','Review',0,page==='Review'?'on':''))
+ let out=''
+ const heading=(t,sub,extra='')=>`<div class="title"><div><small>02 &nbsp; / &nbsp; June close &nbsp; / &nbsp; ${modes[mode]}</small><h1>${t}</h1><p>${sub}</p></div>${extra}</div>`
+ if(page==='Desk'){
+ out=heading('The Missing ₹12 Lakh','Trace six independent differences before the board meets. Classify each one and decide what to do. The total is gross exposure, not a confirmed loss.',`<label>Difficulty &nbsp;<select id="level" onchange="mode=+this.value;render()" ${n?'disabled':''}>${modes.map((m,i)=>`<option value="${i}" ${mode===i?'selected':''}>${m}</option>`).join('')}</select></label>`)
+ out+=`<div class="overview"><div class="hero"><div class="flex"><small>${gap<0?'Over target':'Still to explain'}</small><span class="tag">${n} / 6 filed</span></div>
+ <div class="amount">${money(Math.abs(gap))}</div><div class="line"><i style="width:${Math.min(100,100*total/target)}%"></i></div>
+ <div class="flex"><span>Filed exposure</span><b>${money(total)}</b></div>
+ <div class="flex"><span>Target</span><b>₹12,00,000</b></div>
+ ${btn(n===6?'Review findings →':n?'Continue investigation →':'Start investigation →',n===6?'Review':'File',answers.indexOf(null),'primary')}</div>
+ <div class="card"><div class="flex"><h2>Exposure by area</h2><small>${mode?'Your findings':'Guided preview'}</small></div>
+ <div class="chart">${records.map((r,i)=>{const v=mode?answers[i]?.amt||0:expected(r);const max=mode?Math.max(1,...answers.map(x=>x?.amt||0)):300000;return `<button class="bar" onclick="go('File',${i})"><span>${r.area}</span><i><em style="width:${100*v/max}%"></em></i><b>${!answers[i]&&mode?'Open':money(v)}</b></button>`}).join('')}</div></div></div>
+ ${n?exposure():""}<div class="flex"><h2>Investigation files</h2><small>01—06 &nbsp; / &nbsp; Select any file</small></div>
+ <p>${['Analyst shows target amounts and clues.','Manager gives you documents and desk notes. Calculate each gap yourself.','CFO requires you to consult each inbox message separately. No calculation hints.'][mode]} ${n?'Restart to change difficulty.':'Difficulty locks when you file a finding.'}</p>
+ <div class="grid">${records.map((r,i)=>`<button class="case" onclick="go('File',${i})"><div class="flex"><small>0${i+1} / ${r.area}</small>${status(i)}</div><h2>${r.title}</h2><p>${r.ask}</p><strong>${answers[i]?'Edit '+money(answers[i].amt):'Inspect records'} ↗</strong></button>`).join('')}</div>`
+ }
+ if(page==='Inbox'){
+ out=heading('Inbox','Open a message to read the supporting evidence. Each desk has sent one note.')+'<div class="card">'+records.map((r,i)=>`<div class="entry"><div class="flex"><div><small>${read.has(i)?'Read':'Unread'} · 0${i+1}</small><h3>${r.from}</h3></div>${btn(r.title+' →','Mail',i)}</div></div>`).join('')+'</div>'
+ }
+ if(page==='Mail'){
+ const r=records[idx];read.add(idx)
+ $('nav').children[1].textContent='Inbox ('+(6-read.size)+')'
+ out=heading(r.title,'From '+r.from+' · 30 June')+`<div class="card"><small>To the CFO</small><p>${r.mail}</p><div class="flex">${btn('← Inbox','Inbox')}${btn('Inspect records →','File',idx,'primary')}</div></div>`
+ }
+ if(page==='File'){
+ const r=records[idx],x=answers[idx]
+ out=heading(r.title,r.ask,btn('← Case desk','Desk'))
+ out+=`<div class="pair">${r.docs.map((doc,k)=>`<article class="card"><small>Document 0${k+1} · June / INR</small><h2>${doc}</h2><table><thead><tr><th>Ref</th><th>Item</th><th>Amount</th></tr></thead><tbody>${r.rows.map(y=>`<tr><td>${y[0]}</td><td>${y[1]}</td><td>${money(y[2+k])}</td></tr>`).join('')}</tbody></table></article>`).join('')}</div>`
+ if(mode<2){read.add(idx);$('nav').children[1].textContent='Inbox ('+(6-read.size)+')'}
+ out+=mode===2?`<div class="flex"><b>${r.from} · ${read.has(idx)?'Read':'Unread evidence'}</b>${btn('View message →','Mail',idx)}</div>`:`<div class="note"><b>${r.from} · </b>${r.mail}</div>`
+ if(mode===0)out+='<p><b>Clue · </b>'+r.hint+'</p>'
+ out+=`<form class="card" style="margin-top:16px" onsubmit="saveFinding(event)"><h2>File your finding</h2>
+ <fieldset style="margin:0;padding:0;border:none;min-width:0" ${mode===2&&!read.has(idx)?"disabled":""}><div class="grid"><label>Flagged reference<select name="ref" required><option value="">Select a row</option>${r.rows.map(y=>`<option ${x?.ref===y[0]?'selected':''}>${y[0]}</option>`).join('')}</select></label>
+ <label>Absolute difference (₹)<input name="amt" type="number" min="1" max="1200000" step="1" inputmode="numeric" required value="${x?.amt||''}" placeholder="Whole rupees"></label>
+ <label>Recommended action<select name="act" required>${actions.map((a,i)=>`<option value="${i||''}" ${x?.act===i?'selected':''}>${a}</option>`).join('')}</select></label></div></fieldset>
+ <div class="flex" style="margin-top:16px"><span>${mode===2&&!read.has(idx)?'Read the message before filing.':'You can edit until submission.'}</span><button class="primary" ${mode===2&&!read.has(idx)?'disabled':''}>Save to evidence board →</button></div></form>`
+ }
+ if(['Review','Evidence','Report'].includes(page)){
+ out=heading(locked?'Board report · '+score+'/100':page==='Review'?'Review findings':'Evidence board',n+' of 6 filed · '+money(total)+' explained · '+money(Math.abs(gap))+(gap<0?' over target':' remaining'),locked?'<button onclick="print()">Print / Save PDF</button>':btn('← Case desk','Desk'))
+ out+=exposure()
+ if(locked)out+=`<div class="note"><b>Board conclusion · ₹12,00,000 gross differences</b><br>₹3,00,000 duplicate cash outflow to recover · ₹5,70,000 pending exposure to block or correct · ₹1,80,000 unbilled work · ₹1,50,000 temporary reserve. Recovery is uncertain. A permanent loss has not been established.</div>`
+ out+='<div class="card">'+records.map((r,i)=>{const x=answers[i],ref=r.rows.find(y=>y[2]!==y[3])[0];return `<div class="entry"><div class="flex"><h3>0${i+1} · ${r.title}</h3>${locked?'<span class="tag">'+points[i]+'/15</span>':btn(x?'Edit':'Investigate','File',i)}</div>
+ <p>${x?x.ref+' · '+money(x.amt)+' · '+actions[x.act]:'No finding yet'}</p>
+ ${locked?`<b>Expected · ${ref} · ${money(expected(r))} · ${actions[r.action]}</b><br>${r.why}`:''}</div>`}).join('')+'</div>'
+ out+='<p>Each file earns 5 points for the reference, 5 for the amount and 5 for the action. All six correct plus a balanced total earns 10 more.</p>'
+ if(locked)out+='<div class="flex"><button onclick="reset()">Try again</button><a href="./index.html">Play Payroll Friday →</a></div>'
+ else if(n<6)out+=btn('Next open file →','File',answers.indexOf(null),'primary')
+ else if(page==='Review')out+='<button class="primary" onclick="locked=true;go(&quot;Report&quot;)">Submit final decisions →</button>'
+ else out+=btn('Review all six →','Review',0,'primary')
+ }
+ $('view').innerHTML=out
+}
+function saveFinding(e){
+ e.preventDefault()
+ const d=new FormData(e.target)
+ answers[idx]={ref:d.get('ref'),amt:Number(d.get('amt')),act:Number(d.get('act'))}
+ go('Evidence')
+}
+render()
+</script></body></html>

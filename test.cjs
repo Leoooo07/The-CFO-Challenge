@@ -24,3 +24,36 @@ test('only one perfect board report across 12,288 possible rounds',()=>{
   }
   assert.equal(wins,1)
 })
+
+// Keep expected evidence independent from the game data.
+const investigation=require('node:fs').readFileSync(__dirname+'/investigation.html','utf8').split('<script>')[1].split('let mode=')[0]
+const {grade,records,expected}=require('node:vm').runInNewContext(investigation+';({grade,records,expected})')
+const findings=[
+  ['AP-41',300000,3],['V-17',240000,5],['D-19',180000,1],
+  ['E-09',60000,6],['S-30',150000,2],['G-68',270000,4]
+].map(([ref,amt,act])=>({ref,amt,act}))
+test('one discrepancy per file, six independent findings',()=>{
+  records.forEach((r,i)=>{
+    assert.equal(r.rows.filter(y=>y[2]!==y[3]).length,1)
+    assert.equal(expected(r),findings[i].amt)
+  })
+  assert.equal(grade(findings).total,1200000)
+  assert.equal(grade(findings).score,100)
+  assert.equal(grade(Array(6).fill(null)).score,0)
+})
+test('offsetting mistakes cannot earn the reconciliation bonus',()=>{
+  const a=structuredClone(findings)
+  a[0].amt-=1000
+  a[1].amt+=1000
+  assert.equal(grade(a).total,1200000)
+  assert.equal(grade(a).score,80)
+})
+test('wrong evidence and unsupported write-offs reduce score',()=>{
+  for(const [i] of findings.entries()){
+    const a=structuredClone(findings)
+    a[i].act=7
+    assert.equal(grade(a).score,85)
+    a[i].ref='wrong'
+    assert.equal(grade(a).score,80)
+  }
+})
