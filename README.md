@@ -1,5 +1,11 @@
 # The CFO Challenge
 
+## Practice a board meeting
+
+Both cases save completed decisions, your optional recommendation and up to 420 characters of board notes locally in the same browser. Draft fields in an unfiled investigation are temporary. If storage is unavailable, keep the tab open. Use fictional details only. Restart clears that case’s answers and note.
+
+Before submitting, explain the risk and the action you recommend. The report shows your response, a worked explanation and a skill breakdown. Board practice is separate from the numeric score. Free text is ungraded. Print the report before retrying missed investigation files, as retry replaces the original report.
+
 ## 02 · The Missing ₹12 Lakh
 
 **[Investigate the June close](https://leoooo07.github.io/The-CFO-Challenge/investigation.html)** · 6 files · 12 documents · 3 difficulty levels
@@ -47,3 +53,6 @@ Keep both HTML files together. Open `investigation.html` or `index.html` directl
 Both cases are fictional simulations with client-side answer keys. They do not process real payments or establish fraud. Restarting clears the round. The simulation covers today's cash only.
 
 Built by Hemant Raut with OpenAI Codex assistance. MIT license.
+
+
+For optional browser tests, serve this directory with `python -m http.server 8000 --bind 127.0.0.1` and run `python browser_test.py` in a second terminal with Python Playwright and Chromium installed.

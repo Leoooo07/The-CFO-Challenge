@@ -42,12 +42,22 @@ footer{font-size:13px;color:var(--soft)}footer a{border:0;padding:0;background:t
 @media(max-width:850px){.overview,.pair,form .grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.case p{min-height:0}}
 @media(max-width:570px){header>div,main,footer{padding:14px}.grid{grid-template-columns:1fr}nav{justify-content:space-between;gap:3px}nav button{font-size:12px}.card,.hero{padding:15px}.tools{gap:5px}header button,header a{padding:7px 9px}.bar{grid-template-columns:80px 1fr 78px;font-size:12px}td,th{font-size:12px}.brand{font-size:17px}.right{margin-left:0}.title{gap:14px}}
 @media print{header,nav,footer,button,.tools{display:none!important}body.night,body{--bg:white;--ink:black;--soft:#333;--paper:white;--green:#143b31;--gold:#532c09;color-scheme:light}.entry{break-inside:avoid}.card{padding:5px}h1{font-size:28px}}
+.brief{border:1px solid var(--line,#d7e0da);background:var(--paper,white);border-radius:14px;padding:18px;margin:16px 0;break-inside:avoid}
+.brief h2{margin:6px 0 12px;font-size:19px}
+.opt{display:flex;align-items:baseline;gap:10px;padding:9px 0;cursor:pointer;font-weight:500}
+.opt input{width:auto;accent-color:#138160;flex-shrink:0}
+textarea{display:block;width:100%;padding:12px;border:1px solid var(--line,#ccd9d5);border-radius:9px;font:inherit;color:inherit;background:inherit;resize:vertical}
+#written{white-space:pre-wrap;overflow-wrap:anywhere}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:15px;margin:14px 0;font-size:14px}
+.track{background:#bed2ce;height:7px;border-radius:7px;overflow:hidden;margin-top:6px}
+.track div{background:#239573;height:100%}
+#storage{color:var(--green,#125a4e);font-size:13px;font-weight:600}
 </style></head>
 <body>
 <header><div class="flex"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#b7efbd"/><path d="M8 26V16h5v10zm8 0V8h5v18zm8 0V12h5v14z" fill="#103c40"/></svg>The CFO Challenge</div>
-<div class="tools"><a href="./index.html">01 · Payroll Friday</a><button id="theme" onclick="theme()">Dark mode</button><button onclick="reset()">Restart</button></div></div></header>
+<div class="tools"><a href="./index.html">01 · Payroll Friday</a><button id="theme" onclick="theme();persist()">Dark mode</button><button onclick="reset()">Restart</button></div></div></header>
 <main><nav id="nav"></nav><div id="view"></div></main>
-<footer class="flex">Marigold Industries · Fictional records · All amounts in INR · Progress lasts until reload
+<footer class="flex">Marigold Industries · Fictional records · All amounts in INR · <span id="storage"></span>
 <a href="https://github.com/Leoooo07/The-CFO-Challenge">Source & scoring ↗</a></footer>
 <script>
 const records=[
@@ -71,7 +81,7 @@ function grade(a){
 let mode=0,answers=Array(6).fill(null),read=new Set(),page='Desk',idx=0,locked=false
 const $=id=>document.getElementById(id)
 function theme(){const dark=document.body.classList.toggle('night');$('theme').textContent=dark?'Light mode':'Dark mode'}
-function reset(){if(confirm('Clear all six findings and restart?')){answers.fill(null);read.clear();locked=false;go('Desk')}}
+function reset(){if(confirm('Clear all six findings and restart?')){startOver()}}
 function go(p,i=0){page=p;idx=i;render();window.scrollTo(0,0)}
 function status(i){return answers[i]?'<span class="tag">Filed</span>':'<span class="tag warn">Open</span>'}
 function btn(t,p,i=0,c=''){return `<button class="${c}" onclick="go('${p}',${i})">${t}</button>`}
@@ -124,17 +134,34 @@ function render(){
  if(['Review','Evidence','Report'].includes(page)){
  out=heading(locked?'Board report · '+score+'/100':page==='Review'?'Review findings':'Evidence board',n+' of 6 filed · '+money(total)+' explained · '+money(Math.abs(gap))+(gap<0?' over target':' remaining'),locked?'<button onclick="print()">Print / Save PDF</button>':btn('← Case desk','Desk'))
  out+=exposure()
+ if(locked){
+ const count=fn=>records.filter((r,i)=>fn(r,answers[i])).length
+ out+=skills([
+ ['Evidence',count((r,x)=>r.rows.some(y=>y[0]===x.ref&&y[2]!==y[3])),6,'Compare matching references across both documents before flagging a row.'],
+ ['Reconciliation',count((r,x)=>expected(r)===x.amt),6,'Calculate each absolute difference separately. Offsetting errors can hide in a correct total.'],
+ ['Response',count((r,x)=>r.action===x.act),6,'Separate settled transactions from pending approvals and time delays.']
+ ])+briefing(true)
+ }
+ if(page==='Review'&&n===6)out+=briefing(false)
  if(locked)out+=`<div class="note"><b>Board conclusion · ₹12,00,000 gross differences</b><br>₹3,00,000 duplicate cash outflow to recover · ₹5,70,000 pending exposure to block or correct · ₹1,80,000 unbilled work · ₹1,50,000 temporary reserve. Recovery is uncertain. A permanent loss has not been established.</div>`
  out+='<div class="card">'+records.map((r,i)=>{const x=answers[i],ref=r.rows.find(y=>y[2]!==y[3])[0];return `<div class="entry"><div class="flex"><h3>0${i+1} · ${r.title}</h3>${locked?'<span class="tag">'+points[i]+'/15</span>':btn(x?'Edit':'Investigate','File',i)}</div>
  <p>${x?x.ref+' · '+money(x.amt)+' · '+actions[x.act]:'No finding yet'}</p>
  ${locked?`<b>Expected · ${ref} · ${money(expected(r))} · ${actions[r.action]}</b><br>${r.why}`:''}</div>`}).join('')+'</div>'
  out+='<p>Each file earns 5 points for the reference, 5 for the amount and 5 for the action. All six correct plus a balanced total earns 10 more.</p>'
+ if(locked&&score<100)out+='<p><button class="primary" onclick="retryMissed()">Retry missed findings →</button></p>'
  if(locked)out+='<div class="flex"><button onclick="reset()">Try again</button><a href="./index.html">Play Payroll Friday →</a></div>'
  else if(n<6)out+=btn('Next open file →','File',answers.indexOf(null),'primary')
  else if(page==='Review')out+='<button class="primary" onclick="locked=true;go(&quot;Report&quot;)">Submit final decisions →</button>'
  else out+=btn('Review all six →','Review',0,'primary')
  }
- $('view').innerHTML=out
+ $('view').innerHTML=out;finishView()
+}
+function retryMissed(){
+ if(!confirm('Replace this report with a practice round? Correct findings stay filed. Save a PDF first if you need the original.'))return
+ const result=grade(answers)
+ answers=answers.map((x,i)=>result.points[i]===15?x:null)
+ locked=false;memo='';decision=0
+ go('File',answers.indexOf(null))
 }
 function saveFinding(e){
  e.preventDefault()
@@ -142,5 +169,53 @@ function saveFinding(e){
  answers[idx]={ref:d.get('ref'),amt:Number(d.get('amt')),act:Number(d.get('act'))}
  go('Evidence')
 }
+const key='cfo.v2.'+location.pathname.split('/').slice(0,-1).join('/')+'.'+'investigation'
+let memo='',decision=0
+function valid(n,max){return Number.isInteger(n)&&n>=0&&n<=max}
+function restore(){
+ try{
+ const s=JSON.parse(localStorage.getItem(key))
+ if(!s||!Array.isArray(s.answers)||s.answers.length!==6||!valid(s.decision,3)||typeof s.memo!=='string')return
+ 
+ if(!valid(s.mode,2)||!Array.isArray(s.seen)||!s.seen.every(i=>valid(i,5)))return
+ if(!s.answers.every((x,i)=>x===null||(x&&records[i].rows.some(y=>y[0]===x.ref)&&valid(x.amt,1200000)&&x.amt>0&&valid(x.act,7)&&x.act>0)))return
+ answers=s.answers;mode=s.mode;read=new Set(s.seen)
+ locked=s.locked===true&&answers.every(Boolean);page=locked?'Report':s.review&&answers.every(Boolean)?'Review':'Desk'
+ if(s.dark===true)theme()
+
+ decision=s.decision;memo=s.memo.slice(0,420)
+ }catch{}
+}
+function persist(){
+ const state=document.getElementById('storage')
+ try{
+ localStorage.setItem(key,JSON.stringify({answers,decision,memo,mode,seen:[...read],locked,review:page==='Review',dark:document.body.classList.contains('night')}))
+ state.textContent='Saved in this browser'
+ }catch{state.textContent='Storage unavailable · Keep this tab open'}
+}
+function startOver(){
+ memo='';decision=0
+ answers.fill(null);read.clear();locked=false;go('Desk')
+}
+function briefing(final){
+ const options=["", "Report the entire gap as a permanent cash loss.", "Net all six items against next month\u2019s revenue.", "Separate cash paid, blocked payments, unbilled work and timing differences."]
+ const title='How should the board describe the ₹12 lakh gap?'
+ if(final)return `<div class="brief"><small>Board judgement · separate from score</small><h2>${decision===3?'Sound recommendation':decision?'Revisit your recommendation':'Practice prompt'}</h2><p>${title}</p><b>${decision?options[decision]:'No recommendation selected'}</b><p>Only ₹3 lakh is a duplicate cash outflow. Recovery is unresolved. The other five findings need different controls.</p><strong>Your board note</strong><div id="written"></div></div>`
+ return `<div class="brief"><small>Boardroom · optional practice</small><h2>${title}</h2>
+ ${options.slice(1).map((text,i)=>`<label class="opt"><input type="radio" name="stance" ${decision===i+1?'checked':''} onchange="decision=${i+1};persist()">${text}</label>`).join('')}
+ <label for="memo">Your board note</label><textarea id="memo" maxlength="420" rows="3" placeholder="Cite a figure, explain the risk and name the next action." oninput="memo=this.value;persist()"></textarea>
+ <small>420 characters · Ungraded · Saved on this device · Use fictional details only</small></div>`
+}
+function finishView(){
+ const input=document.getElementById('memo'),written=document.getElementById('written')
+ if(input)input.value=memo
+ if(written)written.textContent=memo||'No note added.'
+ persist()
+}
+function skills(items){
+ const low=items.filter(x=>x[1]<x[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0]
+ return `<div class="brief"><small>Practice breakdown</small><div class="skills">${items.map(([label,n,total])=>`<div><b>${label} · ${n}/${total}</b><div class="track"><div style="width:${100*n/total}%"></div></div></div>`).join('')}</div><p>${low?'Practice next · '+low[3]:'All checks passed. Try explaining your decision without looking at the report.'}</p></div>`
+}
+restore()
 render()
 </script></body></html>

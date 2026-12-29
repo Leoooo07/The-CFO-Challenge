@@ -3,10 +3,20 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#162f31;font:15px/1.5 system-ui,sans-serif}main,header{width:min(1120px,94%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:17px 0}header b{font-size:18px;letter-spacing:-.6px}strong,button,b{font-weight:650}small,.tag{font: bold 11px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}small{color:#536b69}h1,h2,p{margin:0 0 10px}h1{font:normal clamp(36px,5vw,58px)/1.1 Georgia;letter-spacing:-1.8px}h2{font-size:21px;letter-spacing:-.7px}section,aside,article{border:1px solid #d7e0da;border-radius:18px;padding:22px;background:white}section{background:#10393b;color:#fff;padding:26px 30px;position:relative;overflow:hidden}section small,.lime{color:#c0f896}section p{max-width:640px;color:#daebe8}section svg{position:absolute;right:0;top:0;width:34%;height:65%}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid #416261;padding-top:15px;margin-top:20px}.metrics b{display:block;font-size:clamp(19px,2.6vw,30px);font-variant-numeric:tabular-nums;letter-spacing:-.8px}.metrics small{color:#bbd0ce}.grid{display:grid;grid-template-columns:4fr 5fr;gap:16px;margin:16px 0;align-items:start}button,select{font:inherit;color:inherit;border:1px solid #cfdad4;background:white;padding:10px 14px;border-radius:10px;cursor:pointer}button{font-weight:600}button:hover,button.on{background:#e6f7ec;border-color:#167456}button:focus-visible,select:focus-visible{outline:3px solid #d58917}button:disabled{opacity:.45;cursor:default}.pay{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:7px;padding:10px;font-size:14px}.pay span:nth-child(2){flex:1}.pay small{display:block;font-size:10px}.num{background:#ebefea;padding:7px;border-radius:7px;font:13px monospace}.on .num,.primary,.primary:hover{background:#125a4e;color:white}.primary:hover{background:#10393b}.sheet{background:#f6f7f2;padding:15px;border-radius:12px;margin:14px 0}.sheet p{margin:4px 0 10px}.sheet p:last-child{margin-bottom:0}select{width:100%;margin:7px 0 14px}summary{cursor:pointer;font-weight:bold}details{margin-top:16px;font-size:14px}footer{padding:24px 0;color:#536b69;font-size:13px}a{color:#105c51}label{font-weight:600}.warn{color:#ffc49d}.bad{color:#a24419}.good{color:#126550}.line{border-top:1px solid #d7e0da;padding:15px 0}article{margin-top:16px}progress{accent-color:#167456;width:85px}button,select{max-width:100%}
 @media(max-width:970px){section svg{display:none}}@media(max-width:760px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}section,aside,article{padding:16px}header b{font-size:16px}header button{font-size:13px}.pay{gap:7px}select{font-size:14px}aside{scroll-margin:8px}}
 @media print{header,footer,button,svg{display:none}section,section p,section small,.metrics small,.lime,.warn{color:black}.line{break-inside:avoid}article,section{padding:8px}}
+.brief{border:1px solid var(--line,#d7e0da);background:var(--paper,white);border-radius:14px;padding:18px;margin:16px 0;break-inside:avoid}
+.brief h2{margin:6px 0 12px;font-size:19px}
+.opt{display:flex;align-items:baseline;gap:10px;padding:9px 0;cursor:pointer;font-weight:500}
+.opt input{width:auto;accent-color:#138160;flex-shrink:0}
+textarea{display:block;width:100%;padding:12px;border:1px solid var(--line,#ccd9d5);border-radius:9px;font:inherit;color:inherit;background:inherit;resize:vertical}
+#written{white-space:pre-wrap;overflow-wrap:anywhere}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:15px;margin:14px 0;font-size:14px}
+.track{background:#bed2ce;height:7px;border-radius:7px;overflow:hidden;margin-top:6px}
+.track div{background:#239573;height:100%}
+#storage{color:var(--green,#125a4e);font-size:13px;font-weight:600}
 </style>
-<header><b>◩ &nbsp; The CFO Challenge</b><a style="font-size:14px;font-weight:600" href="./investigation.html">02 · The Missing ₹12 Lakh ↗</a><button onclick="if(confirm('Discard this round and start again?')) location.reload()">Restart case</button></header>
+<header><b>◩ &nbsp; The CFO Challenge</b><a style="font-size:14px;font-weight:600" href="./investigation.html">02 · The Missing ₹12 Lakh ↗</a><button onclick="if(confirm('Discard this round and start again?')) startOver()">Restart case</button></header>
 <main id="app"></main>
-<footer style="text-align:center">Fictional training case · No transactions are sent · <a href="https://github.com/Leoooo07/The-CFO-Challenge">Source & scoring</a> · Hemant Raut</footer>
+<footer style="text-align:center"><span id="storage"></span> · Fictional training case · No transactions are sent · <a href="https://github.com/Leoooo07/The-CFO-Challenge">Source & scoring</a> · Hemant Raut</footer>
 <script>
 const cases=[
 ['Orbit Freight','OF-214',120000,'Dispatch log','Delivery D42 received. Payment log shows OF-214 settled yesterday under bank reference 701. Opening cash already reflects it.','Today’s upload','The same invoice, delivery and amount appear again in batch B. No reversal recorded.',2,'Match the bank reference to the invoice and remove the repeat instruction.'],
@@ -49,16 +59,63 @@ function draw(){
  <p>Funding arrives first. Vendor payments and payroll follow. Tomorrow’s ₹2 lakh customer receipt can arrive today for a 2% discount. A bridge loan costs 3% upfront and must be repaid next month. Choose one option.</p>
  <label for="fund">Funding plan</label><select id="fund" onchange="plan=+this.value;draw();document.getElementById('fund').focus()">${opts(plans.map(x=>x[0]),plan)}</select>
  <div class="sheet" aria-live="polite"><h2>${summary}</h2>Net funds today ${money(plans[plan][1]-plans[plan][2])} · Cost ${money(plans[plan][2])}</div>
- <p>Scoring rewards correct reviews (60), payroll (10), reserve (10) and the lowest feasible funding cost with all reviews correct (20).</p>
+ ${briefing(false)}<p>Scoring rewards correct reviews (60), payroll (10), reserve (10) and the lowest feasible funding cost with all reviews correct (20).</p>
  <div class="row"><button onclick="go(0)">← Review payments</button><button class="primary" onclick="go(2)">Submit to board →</button></div></article>`
  if(stage===2)app.innerHTML+=`<article><small>03 / Debrief</small><h2>${summary}</h2><p>${plans[plan][0]} · Closing cash ${money(cash)}</p>
  <div class="sheet">Review ${hits*10}/60 · Payroll ${cash>=0?10:0}/10 · Reserve ${cash>=200000?10:0}/10 · Funding ${score===100?20:0}/20</div>
- <h2>What the board expected</h2><p>Release both Cedar invoices (₹5 lakh). Hold ₹4.55 lakh for review. With payroll paid, ₹1 lakh remains. Early collection adds ₹1.96 lakh, leaving ₹2.96 lakh and saving ₹5,000 in fees versus borrowing. Tomorrow’s receipt has already been used.</p>
+ ${skills([['Payment review',hits,6,'Check each approval and bank reference before releasing funds.'],['Cash targets',Number(cash>=0)+Number(cash>=200000),2,'Subtract vendor payments and payroll before comparing cash to the reserve.'],['Funding choice',Number(plan===1),1,'Compare the fee on each option after releasing only valid invoices.']])}
+ ${briefing(true)}<h2>What the board expected</h2><p>Release both Cedar invoices (₹5 lakh). Hold ₹4.55 lakh for review. With payroll paid, ₹1 lakh remains. Early collection adds ₹1.96 lakh, leaving ₹2.96 lakh and saving ₹5,000 in fees versus borrowing. Tomorrow’s receipt has already been used.</p>
  ${cases.map((x,i)=>`<div class="line"><b class="${answers[i]===x[7]?'good':'bad'}">${answers[i]===x[7]?'Correct':'Revisit'} · ${x[0]} / ${x[1]} · ${money(x[2])}</b><br>You chose ${choices[answers[i]]}. Expected ${choices[x[7]]}.<br>${x[8]}</div>`).join('')}
- <div class="row"><button onclick="location.reload()">Play again</button><button class="primary" onclick="print()">Print / Save PDF</button></div></article>`
+ <div class="row"><button onclick="startOver()">Play again</button><button class="primary" onclick="print()">Print / Save PDF</button></div></article>`
+ finishView()
 }
 function choose(i){active=i;draw();document.getElementById('file').scrollIntoView({block:'nearest'});document.getElementById('choice').focus({preventScroll:true})}
 function go(s){stage=s;draw();window.scrollTo(0,0)}
 function advance(){const i=answers.indexOf(0);if(i<0)go(1);else choose(i)}
+const key='cfo.v2.'+location.pathname.split('/').slice(0,-1).join('/')+'.'+'payroll'
+let memo='',decision=0
+function valid(n,max){return Number.isInteger(n)&&n>=0&&n<=max}
+function restore(){
+ try{
+ const s=JSON.parse(localStorage.getItem(key))
+ if(!s||!Array.isArray(s.answers)||s.answers.length!==6||!valid(s.decision,3)||typeof s.memo!=='string')return
+ 
+ if(!s.answers.every(x=>valid(x,4))||!valid(s.stage,2)||!valid(s.active,5)||!valid(s.plan,2)||s.stage&&s.answers.includes(0))return
+ answers.splice(0,6,...s.answers);stage=s.stage;active=s.active;plan=s.plan
+
+ decision=s.decision;memo=s.memo.slice(0,420)
+ }catch{}
+}
+function persist(){
+ const state=document.getElementById('storage')
+ try{
+ localStorage.setItem(key,JSON.stringify({answers,decision,memo,stage,active,plan}))
+ state.textContent='Saved in this browser'
+ }catch{state.textContent='Storage unavailable · Keep this tab open'}
+}
+function startOver(){
+ memo='';decision=0
+ answers.fill(0);active=plan=0;go(0)
+}
+function briefing(final){
+ const options=["", "Keep the full receipt in tomorrow\u2019s forecast.", "Remove the accelerated receipt from tomorrow\u2019s forecast.", "Record the net proceeds as new sales."]
+ const title='If you collect early, how should tomorrow’s forecast change?'
+ if(final)return `<div class="brief"><small>Board judgement · separate from score</small><h2>${decision===2?'Sound recommendation':decision?'Revisit your recommendation':'Practice prompt'}</h2><p>${title}</p><b>${decision?options[decision]:'No recommendation selected'}</b><p>Early collection moves an existing receipt forward. Remove ₹2 lakh from tomorrow and record the ₹4,000 discount once.</p><strong>Your board note</strong><div id="written"></div></div>`
+ return `<div class="brief"><small>Boardroom · optional practice</small><h2>${title}</h2>
+ ${options.slice(1).map((text,i)=>`<label class="opt"><input type="radio" name="stance" ${decision===i+1?'checked':''} onchange="decision=${i+1};persist()">${text}</label>`).join('')}
+ <label for="memo">Your board note</label><textarea id="memo" maxlength="420" rows="3" placeholder="Cite a figure, explain the risk and name the next action." oninput="memo=this.value;persist()"></textarea>
+ <small>420 characters · Ungraded · Saved on this device · Use fictional details only</small></div>`
+}
+function finishView(){
+ const input=document.getElementById('memo'),written=document.getElementById('written')
+ if(input)input.value=memo
+ if(written)written.textContent=memo||'No note added.'
+ persist()
+}
+function skills(items){
+ const low=items.filter(x=>x[1]<x[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0]
+ return `<div class="brief"><small>Practice breakdown</small><div class="skills">${items.map(([label,n,total])=>`<div><b>${label} · ${n}/${total}</b><div class="track"><div style="width:${100*n/total}%"></div></div></div>`).join('')}</div><p>${low?'Practice next · '+low[3]:'All checks passed. Try explaining your decision without looking at the report.'}</p></div>`
+}
+restore()
 draw()
 </script></html>
