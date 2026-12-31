@@ -37,6 +37,19 @@ function calc(a,p){
  return {cash,paid,hits,score:hits*10+(cash>=0?10:0)+(cash>=200000?10:0)+(p===1&&cash>=200000&&hits===6?20:0)}
 }
 const opts=(arr,sel)=>arr.map((x,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+x+'</option>').join('')
+function stress(a,expense){
+ return plans.map(([name,,fee],i)=>{
+   const cash=calc(a,i).cash-expense;
+   return {name,fee,cash,buffer:cash-200000};
+ });
+}
+function shockTable(expense){
+ const rows=stress(answers,expense);
+ const best=rows.filter(r=>r.buffer>=0).sort((a,b)=>a.fee-b.fee)[0];
+ return '<p>Unexpected outflow '+money(expense)+'</p>'+rows.map((r,i)=>
+   '<div style="border-top:1px solid #9aaba8;padding:10px 0"><b>'+r.name+(i===plan?' · Your choice':'')+'</b><br>Cash '+money(r.cash)+' · '+(r.buffer>=0?'Reserve cushion ':'Reserve shortfall ')+money(Math.abs(r.buffer))+'</div>').join('')+
+   '<p>'+(best?'Lowest fee that protects the reserve: '+best.name:'No plan protects the full reserve.')+'</p>';
+}
 function draw(){
  const {cash,paid,hits,score}=calc(answers,plan),done=answers.filter(Boolean).length,r=cases[active]
  const box=(t,n,c='')=>'<div><small>'+t+'</small><b class="'+c+'">'+money(n)+'</b></div>'
@@ -64,6 +77,11 @@ function draw(){
  if(stage===2)app.innerHTML+=`<article><small>03 / Debrief</small><h2>${summary}</h2><p>${plans[plan][0]} · Closing cash ${money(cash)}</p>
  <div class="sheet">Review ${hits*10}/60 · Payroll ${cash>=0?10:0}/10 · Reserve ${cash>=200000?10:0}/10 · Funding ${score===100?20:0}/20</div>
  ${skills([['Payment review',hits,6,'Check each approval and bank reference before releasing funds.'],['Cash targets',Number(cash>=0)+Number(cash>=200000),2,'Subtract vendor payments and payroll before comparing cash to the reserve.'],['Funding choice',Number(plan===1),1,'Compare the fee on each option after releasing only valid invoices.']])}
+ <div class="brief" id="shock"><small>Board stress test</small><h2>What if another bill lands today?</h2>
+ <p>Your payment decisions stay fixed. Compare all three funding plans without changing your score. The shock resets when you leave this report.</p>
+ <label for="surprise">Extra expense · ₹0 to ₹3,00,000</label>
+ <input style="width:100%" type="range" min="0" max="300000" step="1000" value="100000" id="surprise" oninput="document.getElementById('impact').innerHTML=shockTable(Number(this.value))">
+ <div id="impact" aria-live="polite">${shockTable(100000)}</div></div>
  ${briefing(true)}<h2>What the board expected</h2><p>Release both Cedar invoices (₹5 lakh). Hold ₹4.55 lakh for review. With payroll paid, ₹1 lakh remains. Early collection adds ₹1.96 lakh, leaving ₹2.96 lakh and saving ₹5,000 in fees versus borrowing. Tomorrow’s receipt has already been used.</p>
  ${cases.map((x,i)=>`<div class="line"><b class="${answers[i]===x[7]?'good':'bad'}">${answers[i]===x[7]?'Correct':'Revisit'} · ${x[0]} / ${x[1]} · ${money(x[2])}</b><br>You chose ${choices[answers[i]]}. Expected ${choices[x[7]]}.<br>${x[8]}</div>`).join('')}
  <div class="row"><button onclick="startOver()">Play again</button><button class="primary" onclick="print()">Print / Save PDF</button></div></article>`

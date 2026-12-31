@@ -57,3 +57,12 @@ test('wrong evidence and unsupported write-offs reduce score',()=>{
     assert.equal(grade(a).score,80)
   }
 })
+
+test('board stress switches at the exact cash cushions without changing score',()=>{
+ const {stress}=require('node:vm').runInNewContext(source+';({stress})',{document:{getElementById:()=>null}})
+ for(const [i,limit] of [[1,96000],[2,191000]]){
+   assert.equal(stress(ok,limit)[i].buffer,0)
+   assert.equal(stress(ok,limit+1)[i].buffer,-1)
+ }
+ assert.equal(calc(ok,1).score,100)
+})

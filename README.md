@@ -1,5 +1,9 @@
 # The CFO Challenge
 
+## Stress-test your board decision
+
+Finish [Payroll Friday](https://leoooo07.github.io/The-CFO-Challenge/) and move the unexpected expense slider in the board report. Your six decisions stay fixed as the report compares cash and reserve headroom for all three funding plans. Try ₹96,000 and ₹97,000 with the correct releases. Which funding option still protects payroll and the reserve?
+
 ## Practice a board meeting
 
 Both cases save completed decisions, your optional recommendation and up to 420 characters of board notes locally in the same browser. Draft fields in an unfiled investigation are temporary. If storage is unavailable, keep the tab open. Use fictional details only. Restart clears that case’s answers and note.
