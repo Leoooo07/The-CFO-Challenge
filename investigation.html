@@ -58,7 +58,7 @@ textarea{display:block;width:100%;padding:12px;border:1px solid var(--line,#ccd9
 <div class="tools"><a href="./index.html">01 · Payroll Friday</a><button id="theme" onclick="theme();persist()">Dark mode</button><button onclick="reset()">Restart</button></div></div></header>
 <main><nav id="nav"></nav><div id="view"></div></main>
 <footer class="flex">Marigold Industries · Fictional records · All amounts in INR · <span id="storage"></span>
-<a href="https://github.com/Leoooo07/The-CFO-Challenge">Source & scoring ↗</a></footer>
+<a href="https://github.com/hemantlabs/The-CFO-Challenge">Source & scoring ↗</a></footer>
 <script>
 const records=[
 {area:'Bank',title:'Bank reconciliation',ask:'Did every debit settle a distinct obligation?',docs:['Approved payment run','Bank statement'],rows:[['AP-38','Transit',82000,82000],['AP-41','Kite Logistics',300000,600000],['AP-44','Storage',46000,46000]],from:'Treasury',mail:'Both transfers for AP-41 cleared, with references U81 and U92. We have one approved invoice and no reversal. The bank can trace both transfers today.',action:3,why:'Two cleared transfers settled one invoice. Open a recovery request and add a duplicate check before release.',hint:'Compare outgoing bank amounts with the payment run by reference.'},

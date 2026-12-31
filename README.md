@@ -2,7 +2,7 @@
 
 ## Stress-test your board decision
 
-Finish [Payroll Friday](https://leoooo07.github.io/The-CFO-Challenge/) and move the unexpected expense slider in the board report. Your six decisions stay fixed as the report compares cash and reserve headroom for all three funding plans. Try ₹96,000 and ₹97,000 with the correct releases. Which funding option still protects payroll and the reserve?
+Finish [Payroll Friday](https://hemantlabs.github.io/The-CFO-Challenge/) and move the unexpected expense slider in the board report. Your six decisions stay fixed as the report compares cash and reserve headroom for all three funding plans. Try ₹96,000 and ₹97,000 with the correct releases. Which funding option still protects payroll and the reserve?
 
 ## Practice a board meeting
 
@@ -12,7 +12,7 @@ Before submitting, explain the risk and the action you recommend. The report sho
 
 ## 02 · The Missing ₹12 Lakh
 
-**[Investigate the June close](https://leoooo07.github.io/The-CFO-Challenge/investigation.html)** · 6 files · 12 documents · 3 difficulty levels
+**[Investigate the June close](https://hemantlabs.github.io/The-CFO-Challenge/investigation.html)** · 6 files · 12 documents · 3 difficulty levels
 
 Trace a gross discrepancy across bank payments, vendor onboarding, sales, expenses, gateway settlements and GST invoices. Select a bar to inspect the records. Read the desk messages, flag the disputed references and choose an action for each. Review the amounts by action before submitting a printable board report.
 
@@ -28,7 +28,7 @@ Earn 5 points each for the reference, absolute difference and response in each f
 
 ## 01 · Payroll Friday
 
-**[Play Payroll Friday](https://leoooo07.github.io/The-CFO-Challenge/)** · 5 minutes · Fictional INR ledger · No login
+**[Play Payroll Friday](https://hemantlabs.github.io/The-CFO-Challenge/)** · 5 minutes · Fictional INR ledger · No login
 
 You have ₹14 lakh, six payment instructions and an ₹8 lakh payroll. Can you pay valid invoices while protecting a ₹2 lakh reserve?
 
